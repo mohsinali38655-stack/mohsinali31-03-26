@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emoji Application</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: black;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #555;
+      font-size: 48px;
+    }
+
+    .search-box {
+      padding: 15px 20px;
+    }
+
+    input {
+      padding: 8px;
+      width: 350px;
+      height: 30px;
+      border: none;
+      outline: none;
+      font-size: 20px;
+    }
+
+    button {
+      padding: 10px 22px;
+      cursor: pointer;
+      height: 45px;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid #333;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .emoji {
+      font-size: 40px;
+    }
+
+    .title {
+      font-size: 30px;
+    }
+
+    .desc {
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Emoje - Emoji 🔍 Application
+</header>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="Emoje Search">
+  <button onclick="searchEmoji()">Search</button>
+</div>
+
+<div class="container" id="emojiContainer"></div>
+
+<script src="https://akhil-06.github.io/emoji_project/emojiList.js"></script>
+<script>
+  const container = document.getElementById("emojiContainer");
+  const searchInput = document.getElementById("search");
+
+  function displayData(data) {
+    container.innerHTML = "";
+
+    data.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "row";
+
+      const left = document.createElement("div");
+      left.className = "left";
+
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.textContent = item.emoji;
+
+      const title = document.createElement("div");
+      title.className = "title";
+      title.textContent = item.aliases[0];
+
+      left.appendChild(emoji);
+      left.appendChild(title);
+
+      const desc = document.createElement("div");
+      desc.className = "desc";
+      desc.textContent = item.description;
+
+      div.appendChild(left);
+      div.appendChild(desc);
+
+      container.appendChild(div);
+    });
+  }
+
+  function searchEmoji() {
+    const value = searchInput.value.toLowerCase();
+
+    const filtered = emojiList.filter(item => {
+      return (
+        item.description.toLowerCase().includes(value) ||
+        item.aliases.join(" ").toLowerCase().includes(value) ||
+        item.tags.join(" ").toLowerCase().includes(value)
+      );
+    });
+
+    displayData(filtered);
+  }
+
+  // Initial Load
+  displayData(emojiList);
+</script>
+
+</body>
+</html>
